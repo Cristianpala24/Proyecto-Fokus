@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="esp" data-contexto="enfoque">
+<html lang="es" data-contexto="enfoque">
 
 <head>
     <meta charset="UTF-8">
@@ -22,7 +22,7 @@
     <main class="app">
         <header class="app__header">
             <figure class="app__logo-figure">
-                <img class="app__logo-image" src="/imagenes/logo.png" alt="">
+                <img class="app__logo-image" src="./imagenes/logo.png" alt="Fokus">
             </figure>
         </header>
         <section class="app__section-banner-container">
@@ -31,7 +31,7 @@
                 <strong class="app__title-strong">sumérgete en lo que importa.</strong>
             </h1>
             <figure class="app__image-figure">
-                <img class="app__image" src="/imagenes/enfoque.png" alt="">
+                <img class="app__image" src="./imagenes/enfoque.png" alt="">
             </figure>
         </section>
         <section class="app__section-card-container">
@@ -47,7 +47,8 @@
                         <button data-contexto="long" class="app__card-button app__card-button--largo">Descanso largo</button>
                     </li>
                 </ul>
-                <div id="timer" class="app__card-timer"></div>
+                <div id="timer" class="app__card-timer" role="timer"></div>
+                <p id="estado" class="fk-estado" role="status"></p>
                 <ul class="app__card-list">
                     <li class="app__card-list-item">
                         <label class="toggle">
@@ -63,11 +64,23 @@
                 </ul>
                 <div class="app__card-primary-button-wrapper">
                     <button id="start-pause" class="app__card-primary-button">
-                        <img class="app__card-primary-butto-icon" src="/imagenes/play_arrow.png" alt="">
+                        <img class="app__card-primary-butto-icon" src="./imagenes/play_arrow.png" alt="">
                         <span>Comenzar</span>
                     </button>
                 </div>
             </div>
+        </section>
+
+        <section class="fk-panel" aria-label="Tareas y ajustes">
+            <h2>Mis tareas</h2>
+            <p>Sesiones de enfoque completadas hoy: <strong id="sesiones">0</strong></p>
+            <form id="form-tarea"><label class="fk-sr" for="tarea">Nueva tarea</label><input id="tarea" maxlength="80" placeholder="¿En qué vas a trabajar?" required><button>Añadir</button></form>
+            <ul id="tareas"></ul>
+            <details><summary>Duración (minutos)</summary>
+                <label>Enfoque <input type="number" min="1" max="120" data-min="enfoque"></label>
+                <label>Corto <input type="number" min="1" max="60" data-min="descanso-corto"></label>
+                <label>Largo <input type="number" min="1" max="90" data-min="descanso-largo"></label>
+            </details>
         </section>
 
         <footer class="app__footer">
